@@ -25,7 +25,7 @@
 ## 2. Tools and interface
 - Do NOT use built-in Search, Read, file-search, repository-search or similar
   Cline/IDE content tools. Use Linux command-line tools through the terminal.
-- Use commands such as find, rg, grep, sed, awk, file, stat, sha256sum, git
+- Use browser.py commands such as find, rg, grep, sed, awk, file, stat, sha256sum, git
   read-only commands, Python, shell utilities, OCR and document parsers where
   useful. Check tool availability first.
 - For web research, use command-line HTTP clients or scripts from the terminal
