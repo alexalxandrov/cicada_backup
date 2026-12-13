@@ -31,7 +31,10 @@ def find_root(start: Path) -> Path:
 
 
 def ensure_output_isolated(root: Path, output: Path) -> Path:
-    safe_root = (root / DEFAULT_OUTPUT).resolve()
+    lexical_root = root / DEFAULT_OUTPUT
+    safe_root = lexical_root.resolve()
+    if safe_root != lexical_root.absolute():
+        raise ValueError("Results directory must not be a symlink")
     resolved = output.resolve()
     if resolved != safe_root and safe_root not in resolved.parents:
         raise ValueError(f"Output must remain inside {safe_root}")
@@ -68,6 +71,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0,
                         help="Maximum new experiments; 0 means all")
     args = parser.parse_args()
+    if args.limit < 0:
+        parser.error("--limit must be zero or positive")
 
     root = find_root(Path.cwd().resolve())
     source_path = (root / args.input).resolve() if not args.input.is_absolute() else args.input.resolve()

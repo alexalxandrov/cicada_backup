@@ -37,13 +37,17 @@ def parse_runes(source: str) -> list[int]:
     return result
 
 
-def key_to_indices(key: str) -> list[int]:
-    """Parse a Latin Gematria Primus key using longest-match digraph tokenisation."""
+def key_to_indices(key: str, *, parse_digraphs: bool = False) -> list[int]:
+    """Map ordinary keyword letters individually; opt in to GP digraph parsing.
+
+    A Latin keyword such as SENECAEST is nine letters, not an implicit AE digraph.
+    Set parse_digraphs=True only when the input is an explicit GP transliteration.
+    """
     text = "".join(ch for ch in key.upper() if ch.isalpha())
     result: list[int] = []
     pos = 0
     while pos < len(text):
-        token = next((d for d in DIGRAPHS if text.startswith(d, pos)), None)
+        token = next((d for d in DIGRAPHS if text.startswith(d, pos)), None) if parse_digraphs else None
         if token is None:
             token = text[pos]
         if token not in LATIN_TO_INDEX:

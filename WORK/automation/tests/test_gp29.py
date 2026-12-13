@@ -27,9 +27,10 @@ class GematriaPrimusTests(unittest.TestCase):
             parse_runes("ᚠᛮ")
 
     def test_key_digraphs(self):
-        self.assertEqual(key_to_indices("TH"), [2])
-        self.assertEqual(key_to_indices("NG"), [21])
+        self.assertEqual(key_to_indices("TH", parse_digraphs=True), [2])
+        self.assertEqual(key_to_indices("NG", parse_digraphs=True), [21])
         self.assertEqual(key_to_indices("INSTAR"), [10, 9, 15, 16, 24, 4])
+        self.assertEqual(key_to_indices("SENECAEST"), [15, 18, 9, 18, 5, 24, 18, 15, 16])
 
     def test_vigenere_inverse(self):
         plain, key = list(range(29)) * 3, key_to_indices("INSTAR")
