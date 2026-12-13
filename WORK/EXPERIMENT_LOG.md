@@ -1,1 +1,2 @@
-2026-11-07 00:50:00 - Added analysis logs to WORK/analysis and updated CLEANUP_REPORT.md, STATUS.md, HYPOTHESES.md.
+2026-12-13: Added WORK/automation/gp29.py and run_experiments.py. Added tests for 29-symbol parsing, digraph keys, modular transformations, autokey, affine inversion and layout preservation. Runner writes only to WORK/automation/results, deduplicates experiments in SQLite, records candidate rows as JSONL, and verifies the source Git blob before analysis.
+2026-12-13: Fixed bounded/lazy Vigenere candidate generation and columnar transposition for ragged grids and trailing whitespace. Updated corresponding unit tests. Runtime test execution is still required in the local workspace.

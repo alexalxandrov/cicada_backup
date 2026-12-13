@@ -1,89 +1,82 @@
-"""Utility functions for brute‑forcing classical ciphers.
-
-The module contains helpers that try all possible keys for simple
-ciphers and attempt to guess the correct decryption based on a
-wordlist.
-
-The current implementation supports:
-
-* Caesar – all 25 possible shifts.
-* Vigenère – key lengths 1‑5 with alphabetic keys.
-
-The helper :func:`find_best_candidate` uses a very lightweight
-English word frequency list bundled in ``/usr/share/dict/words`` or
-fallback to a small built‑in list if the system dictionary is not
-available.
-"""
-
+"""Bounded helpers for classical-cipher candidate generation."""
 from __future__ import annotations
 
 import itertools
+import re
 import string
 from pathlib import Path
-from typing import Iterable, List, Tuple
+from typing import Iterable, Iterator, TypeAlias
 
 from ciphers.caesar import decrypt as caesar_decrypt
 from ciphers.vigenere import decrypt as vigenere_decrypt
-import re
 
-# ---------------------------------------------------------------------------
-# Helper for loading a word list
-# ---------------------------------------------------------------------------
-def _load_wordlist() -> List[str]:
-    # Prefer the system dictionary; if unavailable, use a tiny fallback
+Key: TypeAlias = str | int
+Candidate: TypeAlias = tuple[Key, str]
+
+
+def _load_wordlist() -> list[str]:
     dict_path = Path("/usr/share/dict/words")
-    if dict_path.exists():
-        return [w.strip().lower() for w in dict_path.read_text().splitlines() if w.strip()]
+    if dict_path.is_file():
+        try:
+            return [word.strip().lower() for word in
+                    dict_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+                    if word.strip()]
+        except OSError:
+            pass
     return ["the", "and", "of", "to", "a", "in", "that", "is", "was", "it"]
+
 
 WORDLIST = set(_load_wordlist())
 
 
 def _text_score(text: str) -> int:
-    """Return a score based on the number of dictionary words.
-
-    The function splits the text on non‑alphabetic characters and
-    counts how many resulting tokens are present in :data:`WORDLIST`.
-    """
-    tokens = [t.lower() for t in re.split(r"[^A-Za-z]+", text) if t]
-    return sum(1 for t in tokens if t in WORDLIST)
+    tokens = [token.lower() for token in re.split(r"[^A-Za-z]+", text) if token]
+    return sum(token in WORDLIST for token in tokens)
 
 
-def brute_caesar(ciphertext: str) -> List[Tuple[int, str]]:
-    """Return all possible Caesar decryptions.
-
-    The return value is a list of tuples ``(shift, plaintext)``.
-    """
+def brute_caesar(ciphertext: str) -> list[tuple[int, str]]:
     return [(shift, caesar_decrypt(ciphertext, shift)) for shift in range(1, 26)]
 
 
-def brute_vigenere(ciphertext: str, max_key_len: int = 5) -> List[Tuple[str, str]]:
-    """Try all alphabetic keys up to ``max_key_len``.
+def brute_vigenere(
+    ciphertext: str,
+    max_key_len: int = 5,
+    *,
+    candidate_keys: Iterable[str] | None = None,
+    max_candidates: int | None = 100_000,
+) -> Iterator[Candidate]:
+    """Yield candidates lazily; never materialise an exponential search space."""
+    if max_key_len < 1:
+        raise ValueError("max_key_len must be at least 1")
+    if max_candidates is not None and max_candidates < 1:
+        raise ValueError("max_candidates must be positive or None")
 
-    The function returns a list of ``(key, plaintext)`` tuples.
-    """
-    alphabet = string.ascii_lowercase
-    results: List[Tuple[str, str]] = []
+    if candidate_keys is not None:
+        seen: set[str] = set()
+        for raw_key in candidate_keys:
+            key = raw_key.strip().lower()
+            if not key or not key.isascii() or not key.isalpha() or key in seen:
+                continue
+            seen.add(key)
+            yield key, vigenere_decrypt(ciphertext, key)
+        return
+
+    emitted = 0
     for length in range(1, max_key_len + 1):
-        for key_tuple in itertools.product(alphabet, repeat=length):
+        for key_tuple in itertools.product(string.ascii_lowercase, repeat=length):
+            if max_candidates is not None and emitted >= max_candidates:
+                return
             key = "".join(key_tuple)
-            results.append((key, vigenere_decrypt(ciphertext, key)))
-    return results
+            yield key, vigenere_decrypt(ciphertext, key)
+            emitted += 1
 
 
-def find_best_candidate(decryptions: Iterable[Tuple[str, str]]) -> Tuple[str, str, int]:
-    """Pick the best candidate based on wordlist match count.
-
-    Returns ``(key, plaintext, score)``.  The ``key`` is a string for
-    Caesar (the shift number) or the actual Vigenère key.
-    """
-    best = None
-    best_score = -1
-    for key, text in decryptions:
-        score = _text_score(text)
-        if score > best_score:
-            best_score = score
-            best = (key, text, score)
+def find_best_candidate(decryptions: Iterable[Candidate]) -> tuple[Key, str, int]:
+    best: tuple[Key, str, int] | None = None
+    for key, plaintext in decryptions:
+        score = _text_score(plaintext)
+        if best is None or score > best[2]:
+            best = (key, plaintext, score)
     if best is None:
         raise RuntimeError("no decryptions to evaluate")
     return best
