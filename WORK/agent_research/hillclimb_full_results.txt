@@ -1,0 +1,21 @@
+=== СРАВНЕНИЕ МАППИНГОВ ===
+Всего рунических символов в hcmap: 21
+Уникальных рун в источнике: 29
+
+Рун в источнике но не в hcmap: 8
+  'ᛖ' (U0x16d6) — 174 раз
+  'ᚹ' (U0x16b9) — 160 раз
+  'ᛏ' (U0x16cf) — 133 раз
+  'ᚪ' (U0x16aa) — 132 раз
+  'ᚳ' (U0x16b3) — 119 раз
+  'ᚩ' (U0x16a9) — 112 раз
+  'ᚫ' (U0x16ab) — 66 раз
+  'ᛇ' (U0x16c7) — 66 раз
+
+=== ТЕКСТ ПОСЛЕ HCMA ===
+
+=== ТЕКСТ ПОСЛЕ HCMA (первые 1000 символов) ===
+fnf t wmc mhmt b g  s b ow  ymvymp ndf i h yt n  wm  hm mo bmy t ncm rmg t i h   hbmv pm  mtymi h  ab  t  m      ydf mb ow  y  bmsmoofrm y t f tm n b tm bm bmn    o  bm  thswm og  fcc  oofy m  ugnp a f ulogga v   dgbtg   s nth htt  oynhf ghtmaa  un u bof mo    s evty fhmao     fioawt    he   egdpfbw ft i    o tl   nou  f  homebevadmfft l ebf auiohw  agwle iaag oioa vwt onp pt  wd vui   tiybw phv nfte ftmybw  vcubodwnbtawo uh  wy  vu d pth v thtmob tua tbb  vfwp   sywupvb    t fbyps  yhoeusgnwh  wleoivos  mdt doeu ghf hgaff wtftmybwcdauwuhdi g w  fftutp g dm   d md  o uoghoi e t ud d  w ougd lglph t etfiao fwfv nwgrw  btybw  huaoa   gf uwf teoloeusgnasv  blmgnut  lggw eo yab v ua wovdig di buh   d  mvip c ibad  foa vfe   ea p t  mpy ti ofmt p f p   f yi    m s aus  hsmpp   f y ddinppc udye  s fb o  y  s  imp       pc y  p        i fgdeuaa fpu my  fs d       ep uf a ft   t emup    s d lu myt ufsaud i fgd         e d        bg r   rcobncocpg  g rc puc  na    po hyo orppgaocggh giao   poh 
+
+=== ПОСЛЕ VIGENERE (первые 1000 символов) ===
+ALT O KBQ JTTR I S  G B JK  WYDGMK UVF P P GH U  IB  TT VL NVH R UCT PTP V I Q   VIIV KR  BFGIW D  AQ  P  T      QLU EO KE  L  JEEVWOCRY M L N BM U Y HY NM TTU    L  BA  TZKOY VY  XKU  JWFQ E  GUNH S A IZJOUP E   BUIAS   P VOV VRF  OTLOX YOFUII  BN G PAR KX    B CDAY UFTJL     FWQODP    PE   AUMLTPW NL P    G RU   AGH  N  UAAMTQEIDJFRT Z MJX AMPWEW  MSWTW PSSS LAKA COT GFB WL  OL JGD   LAQBI PZD VARS ABANPF  CAIIVPLFPQAEJ CV  EG  TB D WFP D LOTAAQ FGH CYN  EQUX   HWDDMXB    H TIUPQ  GHDQCOUWSV  LTWKPEVH  EBC LDRM ODN HTMTN ICNTJYNWQRSCEMPDA O W  RRTCLW Y PI   D TV  G GWNZGQ M H PL V  O AIGV DOGNV O SITRXA DKMC COUOW  PBMZI  HPYVS   SN CKX TSAACQGZEWXEH  MJUNNBI  UDIW EX MCP R SV EOKPQC ME PUW   K  BVAH L QQNV  BWP IRS   NI M F  AHG LQ GMUQ D R P   M QU    M Z AMK  PZEHX   T T DVAFHPO UVGW  Q TW C  H  Z  PTB       DK W  X        U NORWBAO UDG TW  RE M       CW RH A OT   A EKPU    A R HI MNB QMBHJD A OYL         R R        NG F   JKOTUKLCDS  G JJ HMO  FW    PG ZKW GJXHOSCOBOH YASO   HWZ 
